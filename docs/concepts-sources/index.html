@@ -85,6 +85,7 @@
         <li><a href="/docs/concepts-connectors/">Connectors</a></li>
         <li><a href="/docs/concepts-search/">Search + retrieve</a></li>
         <li><a href="/docs/concepts-sources/" class="active">Sources &amp; programmatic upload</a></li>
+        <li><a href="/docs/control-sources-from-your-app/">Control sources from your app</a></li>
         <li><a href="/docs/reader-feedback/">Reader feedback</a></li>
         </ul>
       </div>
@@ -167,6 +168,9 @@ development.</p>
 <li>Audio (30 min): <strong>2–5 minutes</strong> (transcribe + chunk + compile)</li>
 <li>Large PDF (200+ pages): <strong>3–10 minutes</strong> in the background queue</li>
 </ul>
+<blockquote>
+<p><strong>Keeping your own app&#39;s documents in sync?</strong> Sending, replacing and deleting by your own ids (REST, SDK or MCP) is covered in <a href="/docs/control-sources-from-your-app/">Control sources from your app</a>. This page is the lower-level upload.</p>
+</blockquote>
 <h2>The one-shot upload</h2>
 <p>The simplest path. One POST, multipart-form, file in the body:</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -X</span><span style="color:#9ECBFF"> POST</span><span style="color:#9ECBFF"> "${</span><span style="color:#E1E4E8">TRAIL_API_BASE</span><span style="color:#9ECBFF">}/api/v1/knowledge-bases/${</span><span style="color:#E1E4E8">TRAIL_KB</span><span style="color:#9ECBFF">}/documents/upload"</span><span style="color:#79B8FF"> \</span></span>
