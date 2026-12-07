@@ -4,6 +4,7 @@
 
 ## Pages
 
+- [Trail Web Clipper — Privacy](https://www.trailmem.com/clipper-privacy/): What the Trail Web Clipper reads, stores and sends.
 - [Live demo — ask your business — trail: second brain](https://www.trailmem.com/demo/): Ask your business in your own words and get the figures, a chart and the sources — always current, always cited. Illustrative data.
 - [trail · docs](https://www.trailmem.com/docs/): Trail is a compile-at-ingest second brain. Not RAG. POST candidates to the queue, get curated Neurons back, query via FTS5 + chat.
 - [Knowledge Infrastructure for the AI Era — Trail reads every source you give it — trail: second brain](https://www.trailmem.com/): Trail reads every source you give it — Word and Excel files, PDFs, pages, notes, conversations — and compiles it into a connected brain of citable Neurons. Ask anything, from anywhere you work, and get the answer with the sources it came from.
