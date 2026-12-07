@@ -7,7 +7,7 @@
 ## Privacy Policy
 
 URL: https://www.trailmem.com/privacy/
-Updated: 2026-11-01
+Updated: 2026-12-07
 
 What Trail and the Trail Web Clipper do with your data — what the extension reads, what stays on your device, what we store, and how to delete it.
 
@@ -162,16 +162,17 @@ extension's settings, together with any tags you typed.
 It does not read pages in the background, it does not run on pages you have not
 clipped, and it does not watch your browsing.
 
-Where your clip goes is your choice. By default the extension sends to
-app.trailmem.com. You can point it at your own Trail server instead, including
-one running on your own machine — in which case the clipped page never reaches
-us at all.
+Where your clip goes: to your own Trail at app.trailmem.com, in the knowledge
+base you pick in the extension. You sign in to the extension with your BID
+account (id.broberg.ai) — by passkey, or by a one-time code sent to your email.
+The extension never sees or stores a password.
 
-**What the extension stores on your device:** the server address you configured
-and your API token for that server. Both are kept in your browser's local
-extension storage. The token is never sent anywhere except to the Trail server
-you configured, as the credential for your own upload. Uninstalling the
-extension clears it.
+**What the extension stores on your device:** your BID sign-in — a short-lived
+access ticket, its refresh token and your opaque account id — and the knowledge
+base you last picked. They are kept in your browser's local extension storage.
+The ticket is never sent anywhere except to Trail (app.trailmem.com) and BID
+(id.broberg.ai), as the credential for your own sign-in and uploads. Signing
+out, or uninstalling the extension, removes them.
 
 **Permissions the extension asks for, and why:**
 
@@ -179,12 +180,18 @@ activeTab — lets the extension read the page you are on, only at the moment yo
 click the button.
 
 scripting — used to run the page-extraction code on that page when you click.
+The extension runs no code on pages you merely visit.
 
-storage — to remember your server address and token on your device.
+identity — used for one thing: signing you in with your BID account through
+your browser's standard sign-in window.
 
-Access to app.trailmem.com and 127.0.0.1 — the two Trail servers the extension
-can upload to. If you configure a different server, your browser asks your
-permission for that address at that point.
+storage — to remember, on your device, your sign-in and the knowledge base you
+last picked.
+
+Access to app.trailmem.com and id.broberg.ai — the two addresses the extension
+can reach: your Trail (to list your knowledge bases and upload your clip) and
+the BID sign-in service (to exchange the sign-in code and renew your ticket).
+The extension loads no code from anywhere at runtime.
 
 ## When you use Trail for your own users
 
