@@ -338,6 +338,42 @@ components:
           description: |
             Controls persona-template + post-processing.
             Default: `tool` for Bearer auth, `curator` for session auth.
+        instructions:
+          type: string
+          nullable: true
+          maxLength: 4000
+          description: |
+            Your app's standing instructions for tone, format and focus.
+            Used for this answer only and never stored. They cannot
+            override Trail's rule against making things up. Longer than
+            the limit is a 400, never a cut.
+        memory:
+          type: array
+          nullable: true
+          maxItems: 100
+          items:
+            type: string
+            minLength: 1
+            maxLength: 300
+          description: |
+            What your users have asked the chat to remember. Your app
+            stores it; Trail uses it for this answer only. Send it, also
+            as an empty list, to get `remember` in the answer.
+
+    ChatRememberEntry:
+      type: object
+      required: [text, contradicts]
+      properties:
+        text:
+          type: string
+          maxLength: 300
+        contradicts:
+          type: integer
+          nullable: true
+          description: |
+            0-based index in the `memory` array of the same request that
+            this entry contradicts, or null. It is the model's judgement:
+            let the user decide before you delete the old entry.
 
     Citation:
       type: object
@@ -359,6 +395,20 @@ components:
         sessionId:
           type: string
           description: Present when the question was scoped to a KB.
+        instructionsApplied:
+          type: boolean
+          description: Present when the request carried `instructions` or `memory`.
+        memoryCount:
+          type: integer
+          description: How many memory entries the answer was given.
+        remember:
+          type: array
+          description: |
+            Present when the request carried `memory`. Holds what the user
+            explicitly asked to have remembered in this message; normally
+            empty. Trail saves nothing: your app does.
+          items:
+            $ref: "#/components/schemas/ChatRememberEntry"
         citations:
           type: array
           items:
