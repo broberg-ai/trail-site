@@ -346,7 +346,7 @@ account, we notify you of material changes before they take effect.
 ## The second brain that is everywhere you work
 
 URL: https://www.trailmem.com/second-brain/
-Updated: 2026-11-01
+Updated: 2026-12-22
 
 Trail is your second brain: one memory for everything you read, hear and save — compiled into connected, citable knowledge, reachable from your browser, your files, your website and your own tools. Stored in Stockholm.
 

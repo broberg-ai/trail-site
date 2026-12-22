@@ -1180,6 +1180,18 @@ html[data-navigating] #page { opacity: 0.6; transition: opacity 0.2s; }
   .sc-hero { padding: 120px 0 48px; }
 }
 
+.film { position: relative; }
+.film-play { position: absolute; z-index: 2; top: 50%; left: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--clay-btn); color: #fff; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 0 10px rgba(255,255,255,.14); transition: transform .15s, box-shadow .15s; }
+.film-play svg { width: 40px; height: 40px; }
+.film-play:hover { transform: scale(1.07); box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 14px rgba(255,255,255,.18); }
+.film-play:active { transform: scale(.97); }
+.film-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.film.is-open .film-play { display: none; }
+.sc-media .film video { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.sc-media .film video[hidden] { display: none; }
+@media (max-width: 600px) { .film-play { width: 72px; height: 72px; margin: -36px 0 0 -36px; } .film-play svg { width: 32px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .film-play { transition: none; } }
+
 .nav-search {
   display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 0.6rem 0 0.7rem;
   border: 1px solid var(--fg-10); border-radius: 9999px; background: transparent; color: var(--fg-60);
@@ -2174,6 +2186,17 @@ html[data-navigating] #page { opacity: 0.6; transition: opacity 0.2s; }
   window.__obThemeObs = new MutationObserver(function(){ if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'trail-theme', theme: theme() }, location.origin); })
     .observe(d, { attributes: true, attributeFilter: ['data-theme'] });
 };(window.__tp=window.__tp||[]).push(f);f();})();(function(){var f=function(){
+  document.querySelectorAll('.film').forEach(function(box){
+    var btn = box.querySelector('.film-play'), v = box.querySelector('video');
+    function tell(on){ document.dispatchEvent(new CustomEvent('trail-film', { detail: on })); }
+    v.addEventListener('play', function(){ tell(true); });
+    v.addEventListener('pause', function(){ tell(false); });
+    btn.addEventListener('click', function(){
+      v.hidden = false; box.classList.add('is-open'); v.focus();
+      v.play().catch(function(err){ console.error(err); });
+    });
+  });
+};(window.__tp=window.__tp||[]).push(f);f();})();(function(){var f=function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('#page video[autoplay]').forEach(function(v){
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
@@ -2182,7 +2205,7 @@ html[data-navigating] #page { opacity: 0.6; transition: opacity 0.2s; }
 };(window.__tp=window.__tp||[]).push(f);f();})();(function(){var f=function(){
   var root = document.querySelector('[data-image-neurons]'); if (!root) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var imgs = root.querySelectorAll('.article-cover img, .prose img, .sc-media img, .sc-media video');
+  var imgs = root.querySelectorAll('.article-cover img, .prose img, .sc-media img, .sc-media video:not([data-film])');
   var layers = [];
   imgs.forEach(function(img){
     if (img.parentNode && img.parentNode.classList && img.parentNode.classList.contains('nl-wrap')) return;
@@ -2248,19 +2271,22 @@ html[data-navigating] #page { opacity: 0.6; transition: opacity 0.2s; }
   var btn = btns[0];
   var KEY = 'trailmem.site.ambient', TARGET = 0.35;
   var enabled = true; try { enabled = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
-  var audio = null, fadeTimer = 0;
+  var audio = null, fadeTimer = 0, film = false;
   function el(){ if (!audio) { audio = new Audio(btn.getAttribute('data-src')); audio.loop = true; audio.preload = 'none'; audio.volume = 0; } return audio; }
   function fade(to, done){ clearInterval(fadeTimer); var a = el(); fadeTimer = setInterval(function(){
     var v = a.volume + (to > a.volume ? 0.02 : -0.02);
     if ((to > a.volume && v >= to) || (to <= a.volume && v <= to)) { a.volume = to; clearInterval(fadeTimer); if (done) done(); } else a.volume = Math.max(0, Math.min(1, v));
   }, 40); }
   function sync(){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(enabled)); b.setAttribute('aria-label', enabled ? 'Turn ambient sound off' : 'Turn ambient sound on'); }); }
-  function play(){ var a = el(); var p = a.play(); if (p && p.then) p.then(function(){ document.documentElement.dataset.ambient = 'playing'; fade(TARGET); }).catch(function(){}); }
+  function play(){ if (film) return; var a = el(); var p = a.play(); if (p && p.then) p.then(function(){ if (film) { a.pause(); return; } document.documentElement.dataset.ambient = 'playing'; fade(TARGET); }).catch(function(){}); }
   function stop(){ if (!audio) return; fade(0, function(){ audio.pause(); document.documentElement.dataset.ambient = 'paused'; }); }
-  function onGesture(e){ if (e && e.target && e.target.closest && e.target.closest('.sound-toggle')) return; if (enabled && (!audio || audio.paused)) play(); }
+  function onGesture(e){ if (e && e.target && e.target.closest && e.target.closest('.sound-toggle, .film')) return; if (enabled && (!audio || audio.paused)) play(); }
   ['pointerdown','keydown','touchstart'].forEach(function(t){ document.addEventListener(t, onGesture, { capture: true, passive: true }); });
   btns.forEach(function(b){ b.addEventListener('click', function(){ enabled = !enabled; try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {} sync(); if (enabled) play(); else stop(); }); });
-  document.addEventListener('visibilitychange', function(){ if (!audio) return; if (document.hidden) audio.pause(); else if (enabled && document.documentElement.dataset.ambient === 'playing') audio.play().catch(function(){}); });
+  document.addEventListener('visibilitychange', function(){ if (!audio) return; if (document.hidden) audio.pause(); else if (enabled && !film && document.documentElement.dataset.ambient === 'playing') audio.play().catch(function(){}); });
+  /* F343.4: silent while a film plays; back only if it was playing before. */
+  var resume = false;
+  document.addEventListener('trail-film', function(e){ if (e.detail === film) return; if (e.detail) { resume = !!audio && !audio.paused; film = true; stop(); } else { film = false; if (resume && enabled) play(); } });
   sync();
 })();
 
